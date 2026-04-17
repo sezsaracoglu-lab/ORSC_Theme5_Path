@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORSC Path — Vision & Potential Study Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --bg-card: #1a1816;
+  --bg-card-hover: #211f1b;
+  --gold: #c9a96e;
+  --gold-dim: #a08550;
+  --cream: #f0e6d3;
+  --cream-dim: #b8a88e;
+  --text: #e8dcc8;
+  --text-dim: #8a7e6e;
+  --border: #2a2622;
+  --border-light: #3a3630;
+  /* Branch colors */
+  --b1: #5b8a72; /* Three Levels of Reality */
+  --b2: #c27849; /* High & Low Dreams */
+  --b3: #7b6b9e; /* Relationship Myth */
+  --b4: #c9a96e; /* MetaSkills Wheel */
+  --b5: #5a8fb4; /* Dreaming Each Other Up */
+  --b6: #b85c6e; /* Vision, Flirts & Divine */
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --radius: 6px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--cream); font-weight: 600; line-height: 1.3; }
+h1 { font-size: 2.4em; }
+h2 { font-size: 1.8em; margin-bottom: 0.5em; }
+h3 { font-size: 1.35em; margin-bottom: 0.4em; }
+h4 { font-size: 1.1em; color: var(--gold); }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--cream); }
+
+/* NAV */
+.topnav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(15,14,12,0.95); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 60px;
+}
+.topnav .brand { font-family: var(--font-head); font-size: 1.2em; color: var(--gold); font-weight: 700; white-space: nowrap; }
+.topnav .pillars { display: flex; gap: 4px; }
+.topnav .pillars button {
+  background: none; border: 1px solid var(--border); color: var(--cream-dim);
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  padding: 6px 16px; border-radius: 20px; cursor: pointer; transition: all 0.25s;
+}
+.topnav .pillars button:hover, .topnav .pillars button.active {
+  background: var(--gold); color: var(--bg); border-color: var(--gold);
+}
+.search-box {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 4px 12px;
+}
+.search-box input {
+  background: none; border: none; color: var(--cream); font-family: var(--font-body);
+  font-size: 13px; width: 160px; outline: none;
+}
+.search-box input::placeholder { color: var(--text-dim); }
+
+/* SECTIONS */
+.pillar-section { display: none; padding: 32px 24px 60px; max-width: 1200px; margin: 0 auto; }
+.pillar-section.active { display: block; }
+
+/* HERO */
+.hero { text-align: center; padding: 48px 0 36px; }
+.hero h1 { margin-bottom: 8px; }
+.hero .subtitle { color: var(--gold); font-family: var(--font-head); font-size: 1.2em; font-style: italic; }
+.hero .tagline { color: var(--text-dim); margin-top: 12px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+/* CARDS */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; margin-bottom: 16px; transition: border-color 0.3s;
+}
+.card:hover { border-color: var(--border-light); }
+.card-header {
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  user-select: none;
+}
+.card-header h3 { margin: 0; flex: 1; }
+.card-header .badge {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 3px 10px; border-radius: 12px; margin-right: 12px; white-space: nowrap;
+}
+.card-header .toggle {
+  font-size: 18px; color: var(--text-dim); transition: transform 0.3s; flex-shrink: 0;
+}
+.card-header .toggle.open { transform: rotate(180deg); }
+.card-body { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.card-body.open { display: block; }
+
+/* Branch color badges */
+.branch-1 .badge, .badge-1 { background: rgba(91,138,114,0.2); color: var(--b1); }
+.branch-2 .badge, .badge-2 { background: rgba(194,120,73,0.2); color: var(--b2); }
+.branch-3 .badge, .badge-3 { background: rgba(123,107,158,0.2); color: var(--b3); }
+.branch-4 .badge, .badge-4 { background: rgba(201,169,110,0.2); color: var(--b4); }
+.branch-5 .badge, .badge-5 { background: rgba(90,143,180,0.2); color: var(--b5); }
+.branch-6 .badge, .badge-6 { background: rgba(184,92,110,0.2); color: var(--b6); }
+.branch-1 { border-left: 3px solid var(--b1); }
+.branch-2 { border-left: 3px solid var(--b2); }
+.branch-3 { border-left: 3px solid var(--b3); }
+.branch-4 { border-left: 3px solid var(--b4); }
+.branch-5 { border-left: 3px solid var(--b5); }
+.branch-6 { border-left: 3px solid var(--b6); }
+
+/* CONCEPT CARD */
+.concept-card .field { margin-bottom: 12px; }
+.concept-card .field-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--gold-dim); margin-bottom: 4px; font-weight: 700;
+}
+.concept-card .field-value { color: var(--text); }
+
+/* EXERCISE CARD */
+.exercise-card .meta-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+}
+.exercise-card .meta-tag {
+  font-size: 11px; padding: 3px 10px; border-radius: 12px;
+  background: rgba(201,169,110,0.1); color: var(--gold-dim); border: 1px solid var(--border);
+}
+.exercise-card .steps { counter-reset: step; }
+.exercise-card .steps li {
+  counter-increment: step; padding: 8px 0 8px 0; list-style: none;
+  position: relative; padding-left: 32px;
+}
+.exercise-card .steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 8px;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--border-light);
+  color: var(--gold); font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.exercise-card .tip-box {
+  background: rgba(201,169,110,0.08); border: 1px solid rgba(201,169,110,0.2);
+  border-radius: var(--radius); padding: 12px 16px; margin-top: 12px;
+}
+.exercise-card .tip-box .tip-label {
+  font-size: 11px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 4px;
+}
+
+/* SVG DIAGRAM in exercises */
+.exercise-svg { margin: 16px 0; text-align: center; }
+.exercise-svg svg { max-width: 100%; height: auto; }
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+  padding: 16px; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.filter-bar label { font-size: 12px; color: var(--text-dim); font-weight: 700; text-transform: uppercase; margin-right: 4px; align-self: center; }
+.filter-bar select {
+  background: var(--bg); border: 1px solid var(--border); color: var(--cream);
+  font-family: var(--font-body); font-size: 13px; padding: 6px 10px; border-radius: 4px;
+}
+
+/* MIND MAP */
+.mindmap-container { width: 100%; overflow-x: auto; margin: 24px 0; }
+.mindmap-container svg text { font-family: var(--font-body); }
+
+/* CONTEXT BOX */
+.context-box {
+  background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: var(--radius);
+  padding: 24px; margin: 24px 0;
+}
+.context-box h4 { margin-bottom: 8px; }
+.context-box p { color: var(--text); margin-bottom: 10px; }
+
+/* SECTION DIVIDER */
+.section-divider {
+  text-align: center; margin: 40px 0 24px;
+  position: relative;
+}
+.section-divider::before {
+  content: ''; position: absolute; left: 0; top: 50%; width: 100%;
+  height: 1px; background: var(--border);
+}
+.section-divider span {
+  position: relative; background: var(--bg); padding: 0 20px;
+  font-family: var(--font-head); font-size: 1.1em; color: var(--gold);
+  font-style: italic;
+}
+
+/* GRID */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) {
+  .card-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ELEVATOR */
+.elevator-pitch {
+  background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(201,169,110,0.02));
+  border: 1px solid rgba(201,169,110,0.25); border-radius: var(--radius);
+  padding: 24px; margin: 20px 0; font-family: var(--font-head); font-size: 1.1em;
+  font-style: italic; color: var(--cream); line-height: 1.7;
+}
+
+/* ICON MARKERS */
+.icon { margin-right: 6px; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .topnav { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  .topnav .pillars { order: 3; width: 100%; justify-content: center; }
+  .search-box input { width: 100px; }
+  h1 { font-size: 1.8em; }
+  h2 { font-size: 1.4em; }
+  .pillar-section { padding: 20px 12px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="topnav">
+  <div class="brand">ORSC Path</div>
+  <div class="pillars">
+    <button class="active" onclick="showPillar('bigpicture',this)">Big Picture</button>
+    <button onclick="showPillar('concepts',this)">Concepts</button>
+    <button onclick="showPillar('applab',this)">Application Lab</button>
+  </div>
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="globalSearch" placeholder="Search…" oninput="globalFilter(this.value)">
+  </div>
+</nav>
+
+<!-- ==================== PILLAR 1: BIG PICTURE ==================== -->
+<section id="bigpicture" class="pillar-section active">
+
+<div class="hero">
+  <h1>ORSC Path: Vision & Potential</h1>
+  <div class="subtitle">The Third Dimension of Relationship Systems Coaching</div>
+  <p class="tagline">Coaching the dreaming power, creative potential, and deep meaning of relationship systems — from Sentient Essence through Consensus Reality.</p>
+</div>
+
+<!-- 0A: MIND MAP -->
+<h2>Conceptual Mind Map</h2>
+<p style="color:var(--text-dim);margin-bottom:16px;">The Path of Relationship is the central organising concept. Six thematic branches radiate outward, covering every tool, concept, and exercise in this module.</p>
+
+<div class="mindmap-container">
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+  <!-- Center -->
+  <ellipse cx="450" cy="260" rx="120" ry="50" fill="rgba(201,169,110,0.15)" stroke="#c9a96e" stroke-width="2"/>
+  <text x="450" y="252" text-anchor="middle" fill="#c9a96e" font-size="15" font-weight="700">Path of</text>
+  <text x="450" y="272" text-anchor="middle" fill="#c9a96e" font-size="15" font-weight="700">Relationship</text>
+
+  <!-- Branch 1: Three Levels of Reality — top left -->
+  <line x1="345" y1="230" x2="140" y2="90" stroke="#5b8a72" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="140" cy="70" rx="105" ry="32" fill="rgba(91,138,114,0.12)" stroke="#5b8a72" stroke-width="1.5"/>
+  <text x="140" y="65" text-anchor="middle" fill="#5b8a72" font-size="12" font-weight="700">Three Levels</text>
+  <text x="140" y="80" text-anchor="middle" fill="#5b8a72" font-size="11">of Reality</text>
+  <!-- Sub -->
+  <text x="38" y="120" fill="#5b8a72" font-size="10" opacity="0.7">Sentient Essence</text>
+  <text x="60" y="135" fill="#5b8a72" font-size="10" opacity="0.7">Dreaming Level</text>
+  <text x="38" y="150" fill="#5b8a72" font-size="10" opacity="0.7">Consensus Reality</text>
+
+  <!-- Branch 2: High & Low Dreams — top right -->
+  <line x1="555" y1="230" x2="760" y2="90" stroke="#c27849" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="760" cy="70" rx="100" ry="32" fill="rgba(194,120,73,0.12)" stroke="#c27849" stroke-width="1.5"/>
+  <text x="760" y="65" text-anchor="middle" fill="#c27849" font-size="12" font-weight="700">High & Low</text>
+  <text x="760" y="80" text-anchor="middle" fill="#c27849" font-size="11">Dreams</text>
+  <text x="700" y="120" fill="#c27849" font-size="10" opacity="0.7">Edge Figures</text>
+  <text x="720" y="135" fill="#c27849" font-size="10" opacity="0.7">Dream Behind Complaint</text>
+
+  <!-- Branch 3: Relationship Myth — left -->
+  <line x1="335" y1="270" x2="90" y2="280" stroke="#7b6b9e" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="90" cy="280" rx="85" ry="32" fill="rgba(123,107,158,0.12)" stroke="#7b6b9e" stroke-width="1.5"/>
+  <text x="90" y="275" text-anchor="middle" fill="#7b6b9e" font-size="12" font-weight="700">Relationship</text>
+  <text x="90" y="290" text-anchor="middle" fill="#7b6b9e" font-size="11">Myth</text>
+  <text x="20" y="328" fill="#7b6b9e" font-size="10" opacity="0.7">Original Myth</text>
+  <text x="20" y="343" fill="#7b6b9e" font-size="10" opacity="0.7">Myth Change</text>
+  <text x="20" y="358" fill="#7b6b9e" font-size="10" opacity="0.7">Meta-Partnership</text>
+
+  <!-- Branch 4: MetaSkills Wheel — right -->
+  <line x1="565" y1="270" x2="810" y2="280" stroke="#c9a96e" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="810" cy="280" rx="85" ry="32" fill="rgba(201,169,110,0.12)" stroke="#c9a96e" stroke-width="1.5"/>
+  <text x="810" y="275" text-anchor="middle" fill="#c9a96e" font-size="12" font-weight="700">MetaSkills™</text>
+  <text x="810" y="290" text-anchor="middle" fill="#c9a96e" font-size="11">Wheel</text>
+  <text x="750" y="328" fill="#c9a96e" font-size="10" opacity="0.7">7 Core MetaSkills</text>
+  <text x="750" y="343" fill="#c9a96e" font-size="10" opacity="0.7">Intentional Fields</text>
+  <text x="750" y="358" fill="#c9a96e" font-size="10" opacity="0.7">Ritual</text>
+
+  <!-- Branch 5: Dreaming Each Other Up — bottom left -->
+  <line x1="375" y1="305" x2="180" y2="440" stroke="#5a8fb4" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="180" cy="455" rx="105" ry="32" fill="rgba(90,143,180,0.12)" stroke="#5a8fb4" stroke-width="1.5"/>
+  <text x="180" y="450" text-anchor="middle" fill="#5a8fb4" font-size="12" font-weight="700">Dreaming</text>
+  <text x="180" y="465" text-anchor="middle" fill="#5a8fb4" font-size="11">Each Other Up</text>
+  <text x="80" y="500" fill="#5a8fb4" font-size="10" opacity="0.7">Partner as Mirror</text>
+  <text x="80" y="515" fill="#5a8fb4" font-size="10" opacity="0.7">2% Rule / Truth Teller</text>
+
+  <!-- Branch 6: Vision, Flirts & Divine — bottom right -->
+  <line x1="525" y1="305" x2="720" y2="440" stroke="#b85c6e" stroke-width="2" opacity="0.6"/>
+  <ellipse cx="720" cy="455" rx="110" ry="32" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="1.5"/>
+  <text x="720" y="450" text-anchor="middle" fill="#b85c6e" font-size="12" font-weight="700">Vision, Flirts</text>
+  <text x="720" y="465" text-anchor="middle" fill="#b85c6e" font-size="11">& the Divine</text>
+  <text x="660" y="500" fill="#b85c6e" font-size="10" opacity="0.7">Bringing Down the Vision</text>
+  <text x="660" y="515" fill="#b85c6e" font-size="10" opacity="0.7">Quantum Flirts</text>
+</svg>
+</div>
+
+<!-- 0B: CENTRAL QUESTIONS -->
+<div class="section-divider"><span>Central Questions & Field Context</span></div>
+
+<div class="context-box">
+  <h4>Central Question</h4>
+  <p>How do relationship systems access their creative potential, deep meaning, and dreaming power — and how can coaches help systems become conscious and intentional about what they co-create?</p>
+
+  <h4>Why This Matters</h4>
+  <p>The Path dimension completes the ORSC trilogy. Where Intelligence followed emotional flow and Geography addressed diversity and structure, Path coaches the <em>dreaming power and potential</em> of relationship systems. Relationships are inherently generative — they produce something the moment two or more people connect. Without conscious awareness of this creative process, systems default to unconscious patterns, recycled myths, and disappointed dreams. Path provides the theory and tools to make this co-creative process visible and intentional.</p>
+
+  <h4>Connection to ORSC Methodology & RSI</h4>
+  <p>Path operationalises the principle of interdependence. It introduces the Three Levels of Reality as a navigational competency of Relationship Systems Intelligence (RSI), teaches coaches to work with the Emotional Field through MetaSkills, and provides tools to coach the deepest layers of a system's identity — its myth, its dreaming, and its essence. Fluency across these levels is what distinguishes systems-oriented coaching from traditional coaching.</p>
+</div>
+
+<div class="elevator-pitch">
+  "In this module you'll learn to coach the dreaming power of relationships. Every system — a couple, a team, an organisation — constantly co-creates its reality through a dance of hopes, fears, myths, and projections across three levels of reality. Path gives you the lenses to see this dance and the tools to help your clients become conscious dreammakers of their own relationship."
+</div>
+
+</section>
+
+<!-- ==================== PILLAR 2: CONCEPTS ==================== -->
+<section id="concepts" class="pillar-section">
+
+<div class="hero">
+  <h1>📖 High-Yield Concept Cards</h1>
+  <p class="tagline">Twenty-five concepts critical for certification-level mastery of the ORSC Path dimension.</p>
+</div>
+
+<div id="conceptGrid">
+
+<!-- CONCEPT 1 -->
+<div class="card concept-card branch-1 searchable" data-branch="1" data-search="three levels reality model sentient dreaming consensus">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>Three Levels of Reality — The Model</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">A three-tiered model (adapted from Arnold Mindell's Process Work) describing how everything manifests from pure potential (Sentient Essence) through co-creative shaping (Dreaming Level) into observable form (Consensus Reality).</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Think of it as a funnel: at the bottom is a vast sea of possibility (essence), in the middle is where our perceptions, emotions and projections shape that potential (dreaming), and at the top is the solid, measurable reality everyone can agree on. Everything — a chair, a feeling, a relationship — travels this path from the evanescent to the tangible.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">When two co-founders meet, their instant chemistry is Sentient Essence. Their hopes, fears, and fantasies about the venture are the Dreaming Level. The signed partnership agreement and the office they lease are Consensus Reality.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">Whenever a system is stuck — especially when a fight seems irresolvable. Often the conflict is between levels, not between people. Recognising which level the difficulty originates on allows the coach to intervene at the right layer.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 2 -->
+<div class="card concept-card branch-1 searchable" data-branch="1" data-search="sentient essence quantum wave pure potential preverbal">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>Sentient Essence Level</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The realm of pure potential before form; the seed essence of something first emerging. Non-dual, preverbal, and eternal. Analogous to the quantum wave function.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Sentient Essence is the "dogginess" that lets a two-year-old recognise every breed as "dog," or the unmistakable quality that lets you spot your partner in a crowd from far away. It is difficult to articulate but unmistakable in experience — and it tends to be indestructible over time.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A couple in crisis may have lost touch with Sentient Essence, making the relationship feel "dry, flat and gray." The coach helps them reconnect with that original spark — their first meeting, the chemistry — which is still intact beneath the accumulated Dreaming and Consensus Reality layers.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When coaching endings/completions (the essence is eternal even when Consensus Reality separates), when a system has lost its spark, or when reconnecting an organisation with its founding vision and brand essence.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 3 -->
+<div class="card concept-card branch-1 searchable" data-branch="1" data-search="dreaming level co-creative observer emotional fields subjective dependent co-arising">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>Dreaming Level</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The co-creative, interactive level where observer and observed shape experience. Dualistic in nature, it is the realm of emotional fields, hopes, fears, projections, expectations, and narrative — heavily subjective, with no single objective "Truth."</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">This is where the majority of human systemic experience actually takes place. It is the "story" layer — the lens through which we interpret facts. A 20×15-foot room is Consensus Reality; whether it feels spacious or claustrophobic depends on who else is in it — that is Dreaming.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">Two team members have completely different narratives about what happened in a meeting. Both are "right" on the Dreaming Level — there is no single truth here, only individual truths based on personal experience. The coach normalises this rather than trying to establish who is "correct."</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When partners fight about "what really happened," when you detect gossip, festering resentments, or loaded silences in a team; when the emotional field needs to be named and shifted. This is where alignment work lives.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 4 -->
+<div class="card concept-card branch-1 searchable" data-branch="1" data-search="consensus reality concrete measurable observable facts agreements">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>Consensus Reality Level</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The concrete, measurable, predictable level of agreed-upon facts. What all parties can verify — events, statistics, agreements, outcomes. The level most familiar and most visible to the world.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">This is the "hard data" layer: you work at XYZ Corp, you have been married 10 years, revenue was €2M last quarter. It is the most public expression of a relationship system's identity. Many people believe most of life happens here, but in truth a huge portion of experience occurs on the Dreaming Level.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">In an organisation, finance, manufacturing, and execution functions live primarily at this level. When an accounting department clashes with marketing, it is often a fight between Consensus Reality (the numbers) and the Dreaming Level (the brand vision).</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When partners cannot "make it work" despite strong Sentient Essence (the Romeo and Juliet problem); when practical bottom-line issues threaten to kill a venture; when grounding a vision into actionable steps.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 5 -->
+<div class="card concept-card branch-2 searchable" data-branch="2" data-search="high dream low dream hopes fears expectations best hope worst fear unconscious">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-2">High & Low Dreams</span>
+    <h3>High Dream & Low Dream</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">High Dreams are the best hopes or aspirations for a relationship, event, or outcome. Low Dreams are the worst fears. Both operate largely unconsciously and powerfully shape what we co-create — like invisible wind moving clouds.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">You throw a party and feel disappointed despite guests having a great time — because your secret high dream was dancing and it did not happen. You never applied for the job you want because your low dream says you will fail. Making these dreams conscious gives you power to design around them.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A team begins a new project. The leader's high dream is innovative breakthrough; low dream is being seen as incompetent. These unspoken dreams create double signals — enthusiasm mixed with micromanagement — confusing the team. Surfacing the dreams allows the team to design an alliance that supports the high dream.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">At the start of any engagement, event, or relationship phase. Use as a check-in tool: "Are you closer to your high dream or your low dream right now?" Also essential when there is unexplained disappointment or sabotage in the system.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 6 -->
+<div class="card concept-card branch-2 searchable" data-branch="2" data-search="edge figure gremlin saboteur inner voice limiting beliefs high dream block">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-2">High & Low Dreams</span>
+    <h3>Edge Figures</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">Internal mythical characters — a "Gremlin" or "Saboteur" — that arise from past relationship experiences and block us from reaching our high dreams. They are self-limiting figures that may be trying to protect us from disappointment.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">That inner voice that says "don't get your hopes up" or "you don't deserve this" is an edge figure. It belongs to your personal life myth. We often blame partners for our disappointed dreams, but frequently these edge figures — not our partners — are limiting our possibilities.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A coaching client dreams of a deeply intimate relationship but always picks unavailable partners. When the coach explores the edge figure, the client discovers an inner "Protector" from childhood that equates vulnerability with danger. Finding an ally to handle this figure frees the client to reclaim the high dream.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When a client has recurring relationship patterns, when high dreams feel "impossibly good," when there is self-sabotage. The Reclaiming High Dream exercise is the primary tool.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 7 -->
+<div class="card concept-card branch-2 searchable" data-branch="2" data-search="dream behind complaint disappointed longing values">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-2">High & Low Dreams</span>
+    <h3>Dream Behind the Complaint</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">Every complaint carries a disappointed dream, longing, or value behind it. Coaching the dream behind the complaint shifts the energy from blame and criticism to aspiration and possibility.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">When someone complains "you never listen to me," the dream behind it might be "I long for deep connection where I feel truly heard." Shifting from complaint to dream opens creative space and moves the system forward.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A couple who constantly fight about household chores discovers the dream behind the complaint: one partner yearns for a sense of shared teamwork, the other for acknowledgment of what they already do. Naming these dreams transforms the conversation from blame to co-design.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When a system is stuck in cycles of blame and criticism; when the emotional field is negative; when you need to shift energy from what is wrong to what is wanted.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 8 -->
+<div class="card concept-card branch-3 searchable" data-branch="3" data-search="relationship myth governing pattern deep meaning narrative story identity third entity we-ness">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-3">Relationship Myth</span>
+    <h3>Relationship Myth</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The deep meaning of the relationship system — the governing narrative woven by the Third Entity across all three levels of reality. It is the stories told (consciously and unconsciously) about "who we are together," drawn from each partner's personal myth combining into a shared pattern.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Just as individuals have personal life stories that organise their world, relationships have myths — "two against the world," "soul mates," "the startup heroes." These myths powerfully predict both the successes and the issues of a system. They provide stability but can also become stifling.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">An organisation founded during a financial crisis has a myth of "surviving against the odds." Even in prosperous times, leadership cannot let go of extreme frugality — the myth is governing behaviour that no longer serves the system. Naming it creates choice.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When a system feels flat and has lost meaning; when recurring patterns seem inexplicable; when you want to empower and ennoble a relationship by connecting it to its archetypal roots.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 9 -->
+<div class="card concept-card branch-3 searchable" data-branch="3" data-search="myth change crisis identity edge outgrown new myth transition">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-3">Relationship Myth</span>
+    <h3>Myth Change</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The natural and inevitable process by which a relationship's governing myth becomes outgrown and must evolve. It is essentially a crisis of identity — the old narrative no longer serves, and the new one has not yet fully emerged.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Like a crab shedding its shell, the relationship goes through a period of vulnerability and confusion during myth change. This is normal and developmental, but if the system cannot find a new myth, the relationship may end. The coach's role is to normalise the process and help the system grieve the old while birthing the new.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A "damsel and knight" couple — she takes a leadership programme and discovers her power, leaving the knight "out of a job." The old myth is outgrown. The coach helps them grieve the sweet original myth while exploring what new story wants to emerge.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">Signals include: reduced fulfillment, major life transitions, relationship crunch points (affairs, betrayals), major role changes, and time-spirit impacts. Coach can expect edge behaviours — confusion, cycling, realm behaviours.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 10 -->
+<div class="card concept-card branch-3 searchable" data-branch="3" data-search="original myth founding story sentient essence how we began attraction">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-3">Relationship Myth</span>
+    <h3>Original Myth</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The founding narrative of the relationship — the story of how people came together, carrying the Sentient Essence spark and the initial dreaming that brought the system into being.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">By exploring "how it all began" — the first meeting, what attracted, what was felt — the coach taps into all three levels and infuses the system with emotional richness, meaning, and inspiration. Every system has a saga rooted in archetypal human experience.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">An established tech company has lost its spark. The coach leads them through their founding story — two friends coding in a garage, the excitement, the late nights. Reconnecting with this original myth reignites passion and reminds the team why they exist.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When a system has become overly identified with Consensus Reality ("we just work 9 to 5"); as a positive emotional field builder; as a starting point before addressing myth change.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 11 -->
+<div class="card concept-card branch-3 searchable" data-branch="3" data-search="meta couple meta partnership larger purpose world work third entity beyond individual">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-3">Relationship Myth</span>
+    <h3>Meta-Partnership</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">A relationship that serves a function larger than the needs of its individuals — as if the Third Entity claimed them for a specific purpose in the world. The higher purpose creates a compelling bond that can hold the system through difficulties.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Some partnerships seem "meant for" something bigger — a social mission, a creative project, raising children. This larger dreaming can sustain a relationship through storms, but the risk is that the work "eats up" all other relationship aspects (intimacy, personal time).</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A husband-and-wife team running a non-profit. Their shared mission holds them together through extreme stress, but they have lost their friendship and intimacy. The coach helps them balance the meta-partnership with the other dimensions of their relationship.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When uncovering deeper purpose can support a struggling relationship; when work/mission is consuming all relational energy; when you want to celebrate and name the larger meaning of a partnership.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 12 -->
+<div class="card concept-card branch-4 searchable" data-branch="4" data-search="metaskills wheel attitude philosophy intentional emotional field atmosphere space">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-4">MetaSkills™ Wheel</span>
+    <h3>MetaSkills™</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The attitude, philosophy, or intention with which something is done. A MetaSkill is an intentional stance — a gateway through which to enter a situation. It is the "who" that engages, the atmosphere shaping the work. The spiritual art of relationship.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">If skills are the "what" and "how" of coaching, MetaSkills are the "who" — the quality of presence you bring. Like perfuming a room, MetaSkills shape the emotional field. When the space is right, the work goes easily; when it is wrong, even the best intervention fails.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A coach entering a tense mediation deliberately sets the MetaSkill of Respect first, then adds Inquiry/Awareness. The room shifts from defensive to curious. The content of the conflict has not changed, but the space now supports resolution.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">Always — MetaSkills are the ground from which all coaching emerges. Especially critical before high-stakes conversations, when the emotional field needs deliberate shifting, and when training teams to be conscious about their relational atmosphere.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 13 -->
+<div class="card concept-card branch-4 searchable" data-branch="4" data-search="seven metaskills heart commitment respect inquiry playfulness collaboration deep democracy">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-4">MetaSkills™ Wheel</span>
+    <h3>The Seven Core MetaSkills</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">Seven relational attitudes that form the Ground of Relationship Wisdom, plus an open eighth wedge: Heart/Intimacy, Deep Democracy/Diversity, Inquiry/Awareness, Collaboration/Partnership, Commitment, Playfulness, and Respect.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value"><strong>Heart</strong> — willingness to be moved and open. <strong>Deep Democracy</strong> — all voices heard, even unpopular ones. <strong>Inquiry/Awareness</strong> — curiosity without attachment to outcome. <strong>Collaboration</strong> — synergistic forwarding of the relationship agenda. <strong>Commitment</strong> — showing up for your end of the bargain. <strong>Playfulness</strong> — humour, lightness, childlike innocence. <strong>Respect</strong> — positive regard for self and other as creative, resourceful, and whole.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A company can use its own values (Excellence, Courtesy, Diversity) as MetaSkills in the wheel — bringing tired mission-statement words alive as palpable qualities that fill the room.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When building a MetaSkills Wheel for any context — coaching sessions, team offsites, organisational visioning. The eighth blank wedge invites the system to add what matters most to them.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 14 -->
+<div class="card concept-card branch-4 searchable" data-branch="4" data-search="intentional field emotional field creating conscious space atmosphere ritual">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-4">MetaSkills™ Wheel</span>
+    <h3>Creating Conscious Intentional Fields</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The deliberate creation of an emotional atmosphere (field) to support specific coaching outcomes. The coach acts as a shaman — working on the Sentient Essence and Dreaming Levels to shape the space in which the work unfolds.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Before working content, set the space. Like casting sacred space in spiritual traditions, the coach uses combinations of MetaSkills to create the exact emotional field needed. If the space is right, even difficult conversations flow. If wrong, the most brilliant intervention will fail.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">Before a conflict resolution session, the coach deliberately invokes Heart and Respect by leading a brief ritual acknowledgment. The emotional field shifts from adversarial to collegial before any issue is discussed.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">At the opening of every coaching session; when the emotional field is not supporting the work; when training leaders to attend to the "being" of leadership, not just the "doing."</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 15 -->
+<div class="card concept-card branch-4 searchable" data-branch="4" data-search="ritual tradition structure heart consciousness changing magic">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-4">MetaSkills™ Wheel</span>
+    <h3>The Use of Ritual</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The use of formal evocative structures to change consciousness and create intentional emotional fields. Ritual requires both structure and heart — structure without heart feels hollow; heart without structure lacks a vehicle.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">From the evening cocktail hour to saying grace, rituals draw on repetitive experience to evoke a specific mood. In coaching, rituals bind social structure, increase positivity, and mark transitions. The Friday happy hour, the team check-in, the "date night" — all serve this purpose.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">The Shambhala Bow — a ritual affirming the dignity and basic goodness of self and other — is used to invoke spiritual warriorship. The bow itself takes seconds but shifts the entire emotional field toward presence and responsibility.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When establishing team norms; when marking transitions (myth change, completions); when the system needs regular structures to maintain connection. Encourage clients to develop and maintain rituals of all kinds.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 16 -->
+<div class="card concept-card branch-5 searchable" data-branch="5" data-search="dreaming each other up projection dependent co-arising myth populating script">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-5">Dreaming Each Other Up</span>
+    <h3>Dreaming Each Other Up</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The mutual process by which we project our myths onto our partners, and they pick them up and start behaving accordingly — and vice versa. Both the dreamer and the dreamed are active. The Third Entity and the world also dream us up.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Go home for the holidays and you are suddenly "the little sister" again, regardless of your professional stature. Your colleague keeps asking why you are irritable — and eventually, you become irritable. You have been dreamed-up. Awareness is the first step to choice.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A team leader consistently dreams up one member as "the difficult one." That member, sensing the projection, actually becomes more resistant. Naming this dreaming-up process breaks the cycle and allows both to choose differently.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When a client notices behaving in ways that don't feel like themselves; when someone attributes something that doesn't make sense; when there is a sense of "here we are again" — following a script. Signs of being dreamt up.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 17 -->
+<div class="card concept-card branch-5 searchable" data-branch="5" data-search="partner truth teller mirror marginalized denied aspects calling forth championing">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-5">Dreaming Each Other Up</span>
+    <h3>Partner as Truth Teller & Mirror</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value"><strong>Truth Teller:</strong> When partners know something about us we have denied — they see what we cannot. <strong>Mirror:</strong> When how we see our partner reflects our own disavowed qualities — the projection is really about us.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Sometimes others can see our strengths and shadows better than we can. The Truth Teller calls us forth. The Mirror shows us ourselves. Both are forms of the dreaming dance. The Path of Relationship uses partnership as a means of self-awareness.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">Partner A sees Partner B as "controlling." Through the mirror exercise, A discovers that what bothers them about B's control is actually their own disowned capacity for leadership. The projection, once taken back, becomes an integrated strength.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When partners are caught in blame cycles; when projections are creating distance; when coaching for self-awareness and spiritual warriorship. Not for hot or entrenched issues — use with positive or moderate-temperature dynamics.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 18 -->
+<div class="card concept-card branch-5 searchable" data-branch="5" data-search="2% rule two percent everyone right partially projection wisdom">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-5">Dreaming Each Other Up</span>
+    <h3>The 2% Rule</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">Even if 98% of what someone says about us is projection, there is always 2% that is true. By examining and owning that 2%, we integrate marginalized aspects, increase emotional range, and become less defensive.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">This is a practical application of "Everyone is right, but only partially." Rather than rejecting feedback wholesale, the spiritual warrior asks: "What is the 2% truth here?" This transforms potentially hurtful feedback into a growth opportunity.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A colleague says you are arrogant. Instead of becoming defensive, you consider: "Where is the 2%?" Perhaps you do sometimes dismiss others' ideas too quickly. Acknowledging just that 2% increases self-awareness without having to accept the full projection.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">In the Partner as Truth Teller/Mirror exercise; whenever clients are triggered by feedback; as a general life practice of spiritual warriorship.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 19 -->
+<div class="card concept-card branch-5 searchable" data-branch="5" data-search="spiritual warriorship awareness responsibility path growth">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-5">Dreaming Each Other Up</span>
+    <h3>Spiritual Warriorship</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The constant commitment to awareness. The spiritual warrior looks first to him/herself in taking responsibility, affirms the dignity and basic goodness of self and others, and stretches to hold increasing intensity without acting it out.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">This is the willingness to use relationship as a mirror for self-knowledge. Rather than blame my partner for my disappointment, I examine what arose in me. I remain present and "response-able" to events of all kinds. This applies regardless of religious orientation.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">During a heated coaching session, the coach practises spiritual warriorship by noticing their own triggered reaction, taking a breath, and choosing to respond from Inquiry rather than reactivity. This models the capacity for the clients.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">Always — this is the foundational stance of the ORSC coach. Especially important when the coaching gets intense, when projections fly, and when the coach's own edges are crossed.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 20 -->
+<div class="card concept-card branch-6 searchable" data-branch="6" data-search="quantum flirts flash evanescent perceptual signal synchronicity dream door">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>Quantum Flirts</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">Short-lived, transient, perceptual signals that appear between the Sentient Essence and Dreaming Levels — like the universe "winking" at you. They can serve as dream doors providing insight, but occur so quickly they are usually marginalized.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">A flirt is a fleeting perception — a snatch of song, a bird flying past, an ambulance siren — that, when unfolded, provides surprising insight into the issue at hand. Mindell calls them "flash flirts" because they flash like a light bulb and "flirt" by tempting your attention.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">During a school board coaching session, an ambulance siren passes outside. The coach picks up the flirt: "If we take that siren as a signal for urgency, what needs to be spoken to now?" The board shifts from polite avoidance to transparent, open communication.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">When a system is stuck in Consensus Reality and needs a creative injection from the Dreaming Level; when training coaches to shift from content-focused to process-aware; as a way to access synchronicity and interconnectedness.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 21 -->
+<div class="card concept-card branch-6 searchable" data-branch="6" data-search="bringing down vision visioning three levels organizational action steps strategic">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>Bringing Down the Vision</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">A structured process for taking a large-group visioning process down through the Three Levels of Reality — from Sentient Essence imagination to Dreaming Level MetaSkills brainstorming to Consensus Reality action steps (SMARRT Goals).</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Most organisational visioning stays at Consensus Reality (five-year plans, sales projections) and feels lifeless. By starting at essence — imagining the organisation as a living creature — and flowing through dreaming to practical action, you get creative "out of the box" solutions grounded in real steps.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A software startup uses the visualization to imagine their company as a creature. They discover it is a young dolphin — playful, social, fast but needing to surface for air (work-life balance). This metaphor informs practical policies around vacation and wellness.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">At strategic offsites; when standard visioning processes feel stale; when an organisation needs all three levels represented; when connecting vision to values to action.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 22 -->
+<div class="card concept-card branch-6 searchable" data-branch="6" data-search="dreaming the divine dreammaker sacred aspect light nelson mandela">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>Dreaming the Divine</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The recognition that we are all part of the larger Dreaming of the world — that each person is a unique refraction of the Divine Dreammaker, like white light through a prism becoming brilliant colours, separate yet from the same source.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Our capacity to envision and experience the sacred proves we carry it within us. The ultimate edge is recognising our own light and power. Partners can often see our greatness better than we can — we must let them call us forth.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">In the Partner as Aspect of the Divine exercise, one person gazes at their partner and names the essence they perceive — "the Fire Keeper," "the Quiet Mountain." The named person takes in this recognition and claims it publicly. The effect is deeply empowering.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">At course closings; when a system needs to access its most profound and empowered nature; when coaching for purpose and meaning; as the culminating movement of Path work.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 23 -->
+<div class="card concept-card branch-1 searchable" data-branch="1" data-search="coaching completing ending divorce breakup eternal three levels grieve">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>Coaching the Three Levels in Completions</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">When relationships end, the coach educates clients that the Sentient Essence level is eternal — they will always feel something for one another. However, all three levels must be compatibly occupied for a partnership to thrive. Each level needs its own honoring in the separation process.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">Culture typically handles breakups only at the legal/material level (Consensus Reality) and sometimes at the emotional level (Dreaming). But the Sentient Essence remains untouched by these interventions. Honouring it — while acknowledging diverging narratives and separating in Consensus Reality — is the diversity work of completions.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A divorcing couple endlessly argues about "what really happened" — struggling to resolve the Dreaming Level. The coach educates them that their narratives have diverged and both are valid. This stops the fruitless cycle and allows each to grieve and move forward.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">Whenever coaching endings — divorce, team dissolution, M&A integration, departing employees. Also when powerful Sentient Essence acts as a disappointed high dream, pitching partners into embitterment.</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 24 -->
+<div class="card concept-card branch-1 searchable" data-branch="1" data-search="levels organizational departments visionary bean counter diversity fight between levels">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>Three Levels as Diversity Work in Organisations</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">Organisational conflicts often arise not between people but between levels. Each department may naturally favour one level: visionaries (Sentient Essence), HR/Marketing (Dreaming), Finance (Consensus Reality). Healthy organisations honour all three.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">The classic corporate retreat tension: "No touchy-feely stuff — let's get concrete work done" vs. "We have to talk about feelings." This is a fight between Consensus Reality Land and Dreaming Level Land. The coach educates that both are necessary and names the dynamic as inter-level diversity.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">The argument between accounting and marketing is really a fight between levels: accounting lives in Consensus Reality (the numbers), while marketing sells dreams (Dreaming Level). When both understand this, mutual respect and collaboration increase.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">In any organisational coaching engagement; when silos and inter-departmental tension are present; when one level is marginalised (e.g., a company that ignores employee wellbeing in pursuit of numbers).</div></div>
+  </div>
+</div>
+
+<!-- CONCEPT 25 -->
+<div class="card concept-card branch-6 searchable" data-branch="6" data-search="path of relationship creative potential conscious intentional interdependence co-create">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>The Path of Relationship</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="field"><div class="field-label">Definition</div><div class="field-value">The overarching concept of this dimension: using partnership as a means of self-awareness and conscious co-creation. It is about becoming intentional about what we create together, navigating the different levels of reality, and seeing relationship as a path to personal and spiritual growth.</div></div>
+    <div class="field"><div class="field-label">Plain-Language Explanation</div><div class="field-value">We are both the dream and the dreamer — constantly creating relationship reality moment to moment, usually unconsciously. The Path of Relationship brings this generative process into awareness, honouring the cardinal systemic concept of interdependence. It examines the nature of reality itself through the lens of relationship.</div></div>
+    <div class="field"><div class="field-label">Concrete Example</div><div class="field-value">A coaching client notices they keep recreating the same relationship dynamic with every new boss. Through Path work, they discover their personal myth, their edge figures, and the dreams they project. With awareness, they become "at choice" about what they create next.</div></div>
+    <div class="field"><div class="field-label">When It Matters</div><div class="field-value">As the framing for the entire Path dimension; when orienting clients to the purpose of the work; when a client is ready to move from reactive relationship patterns to conscious co-creation.</div></div>
+  </div>
+</div>
+
+</div><!-- /conceptGrid -->
+</section>
+
+<!-- ==================== PILLAR 3: APPLICATION LAB ==================== -->
+<section id="applab" class="pillar-section">
+
+<div class="hero">
+  <h1>🔧 Application Lab</h1>
+  <p class="tagline">Every coaching exercise, tool, and structured activity from the Path module — pick, plug, and play.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <label>Branch:</label>
+  <select id="filterBranch" onchange="filterExercises()">
+    <option value="all">All Branches</option>
+    <option value="1">Three Levels of Reality</option>
+    <option value="2">High & Low Dreams</option>
+    <option value="3">Relationship Myth</option>
+    <option value="4">MetaSkills™ Wheel</option>
+    <option value="5">Dreaming Each Other Up</option>
+    <option value="6">Vision, Flirts & Divine</option>
+  </select>
+  <label>Difficulty:</label>
+  <select id="filterDiff" onchange="filterExercises()">
+    <option value="all">All Levels</option>
+    <option value="foundational">Foundational</option>
+    <option value="intermediate">Intermediate</option>
+    <option value="advanced">Advanced</option>
+  </select>
+  <label>Phase:</label>
+  <select id="filterPhase" onchange="filterExercises()">
+    <option value="all">All Phases</option>
+    <option value="designing">Designing the Alliance</option>
+    <option value="revealing">Revealing the System</option>
+    <option value="working">Working with Conflict</option>
+    <option value="visioning">Visioning & Dreaming</option>
+    <option value="completing">Coaching Completions</option>
+  </select>
+</div>
+
+<div id="exerciseGrid">
+
+<!-- EXERCISE 1: High Dream & Low Dream -->
+<div class="card exercise-card branch-2 searchable" data-branch="2" data-diff="foundational" data-phase="designing" data-search="high dream low dream hopes fears best worst edge figure ally reclaiming">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-2">High & Low Dreams</span>
+    <h3>🔧 High Dream & Low Dream Exercise</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Foundational</span>
+      <span class="meta-tag">Designing the Alliance</span>
+      <span class="meta-tag">Pairs / Teams</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="480" height="180" rx="8" fill="rgba(194,120,73,0.08)" stroke="#c27849" stroke-width="1"/>
+        <text x="250" y="35" text-anchor="middle" fill="#c27849" font-size="13" font-weight="700">High Dream ↔ Low Dream Flow</text>
+        <rect x="30" y="55" width="100" height="50" rx="6" fill="rgba(194,120,73,0.15)" stroke="#c27849"/>
+        <text x="80" y="77" text-anchor="middle" fill="#c27849" font-size="10" font-weight="600">Identify</text>
+        <text x="80" y="92" text-anchor="middle" fill="#c27849" font-size="9">Hot Spot</text>
+        <line x1="130" y1="80" x2="150" y2="80" stroke="#c27849" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="150" y="55" width="100" height="50" rx="6" fill="rgba(194,120,73,0.15)" stroke="#c27849"/>
+        <text x="200" y="77" text-anchor="middle" fill="#c27849" font-size="10" font-weight="600">Explore</text>
+        <text x="200" y="92" text-anchor="middle" fill="#c27849" font-size="9">High/Low Dreams</text>
+        <line x1="250" y1="80" x2="270" y2="80" stroke="#c27849" stroke-width="1.5"/>
+        <rect x="270" y="55" width="100" height="50" rx="6" fill="rgba(194,120,73,0.15)" stroke="#c27849"/>
+        <text x="320" y="77" text-anchor="middle" fill="#c27849" font-size="10" font-weight="600">Name</text>
+        <text x="320" y="92" text-anchor="middle" fill="#c27849" font-size="9">Edge Figure</text>
+        <line x1="370" y1="80" x2="390" y2="80" stroke="#c27849" stroke-width="1.5"/>
+        <rect x="390" y="55" width="90" height="50" rx="6" fill="rgba(194,120,73,0.2)" stroke="#c27849"/>
+        <text x="435" y="77" text-anchor="middle" fill="#c27849" font-size="10" font-weight="600">Find Ally</text>
+        <text x="435" y="92" text-anchor="middle" fill="#c27849" font-size="9">& Reclaim</text>
+        <rect x="150" y="125" width="220" height="45" rx="6" fill="rgba(194,120,73,0.1)" stroke="#c27849" stroke-dasharray="4"/>
+        <text x="260" y="148" text-anchor="middle" fill="#c27849" font-size="10">Design Alliance → Forward Action</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To surface the unconscious hopes and fears shaping a system's behaviour so they can be consciously designed around.</div></div>
+    <div class="field"><div class="field-label">When to Use</div><div class="field-value">At the start of any engagement, event, project, or coaching relationship. Also useful as a regular check-in: "Are you closer to your high dream or your low dream?"</div></div>
+    <div class="field"><div class="field-label">Why It Works</div><div class="field-value">Unconscious dreams act like invisible wind — shaping outcomes without awareness. Making them conscious gives the system power to design alliances that support the high dream and mitigate the low dream.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Have the client choose a positive relationship with a hot spot they want to work on. Let them describe the nature of that relationship.</li>
+        <li>Have the client go back to one of the first relationships of that kind that was powerful or magical. Explore that relationship. What was the high dream? What was the low dream?</li>
+        <li>Go to the high dream and find the ultra-peak — amplify it until it feels almost impossibly good, even producing physical sensations. Take it even further.</li>
+        <li>Ask the client to stay with it and find out: who is against that high dream? Ask about the inner figure (edge figure) who would veto having such a dream. Why is it hard to resist?</li>
+        <li>Coach the client to separate from the edge figure. The high dream is their birthright. Help them find a spiritual or magical ally who could handle the edge figure.</li>
+        <li>Have the client identify with the ally, embody it multi-channel. Let the ally advise on dealing with the edge figure.</li>
+        <li>How can the client use this ally in their relationship and everyday life? How will they reclaim the high dream for themselves?</li>
+        <li>Create a structure to remind the client of the ally energy. Get a commitment to the change.</li>
+        <li>Forward the action.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Clients gain awareness of their dreaming expectations and the internal figures limiting them. They reclaim ownership of their high dreams rather than expecting others to fulfill them, and design concrete alliances around these newly conscious aspirations.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• In organisations, use "Best Hope" and "Worst Fear" rather than dream language.<br>
+      • Low dreams are also valuable guideposts for planning and rehearsal — what to avoid or design around.<br>
+      • The simple check-in "Are you closer to your high or low dream right now, and why?" is one of the most powerful ongoing tools in your kit.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 2: Exploring Three Levels of Reality -->
+<div class="card exercise-card branch-1 searchable" data-branch="1" data-diff="foundational" data-phase="revealing" data-search="three levels reality exploration consensus dreaming sentient essence inner work pairs">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-1">Three Levels of Reality</span>
+    <h3>🔧 Exploring the Three Levels of Reality</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Foundational</span>
+      <span class="meta-tag">Revealing the System</span>
+      <span class="meta-tag">Individual / Pairs / Teams</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
+        <text x="280" y="22" text-anchor="middle" fill="#5b8a72" font-size="13" font-weight="700">Exploring the Three Levels — Process Flow</text>
+        <!-- Three columns -->
+        <rect x="10" y="40" width="170" height="240" rx="8" fill="rgba(91,138,114,0.06)" stroke="#5b8a72" stroke-width="1" stroke-dasharray="4"/>
+        <rect x="195" y="40" width="170" height="240" rx="8" fill="rgba(91,138,114,0.1)" stroke="#5b8a72" stroke-width="1" stroke-dasharray="4"/>
+        <rect x="380" y="40" width="170" height="240" rx="8" fill="rgba(91,138,114,0.15)" stroke="#5b8a72" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Headers -->
+        <text x="95" y="62" text-anchor="middle" fill="#5b8a72" font-size="11" font-weight="700">Consensus Reality</text>
+        <text x="280" y="62" text-anchor="middle" fill="#5b8a72" font-size="11" font-weight="700">Dreaming Level</text>
+        <text x="465" y="62" text-anchor="middle" fill="#5b8a72" font-size="11" font-weight="700">Sentient Essence</text>
+        <!-- Items -->
+        <text x="95" y="90" text-anchor="middle" fill="#e8dcc8" font-size="10">📊 Facts &amp; events</text>
+        <text x="95" y="108" text-anchor="middle" fill="#e8dcc8" font-size="10">📋 Measurable outcomes</text>
+        <text x="95" y="126" text-anchor="middle" fill="#e8dcc8" font-size="10">🏢 How it's organised</text>
+        <text x="95" y="144" text-anchor="middle" fill="#e8dcc8" font-size="10">📝 Statistics &amp; roles</text>
+        <text x="280" y="90" text-anchor="middle" fill="#e8dcc8" font-size="10">💭 Feelings &amp; atmosphere</text>
+        <text x="280" y="108" text-anchor="middle" fill="#e8dcc8" font-size="10">😰 Hopes &amp; fears</text>
+        <text x="280" y="126" text-anchor="middle" fill="#e8dcc8" font-size="10">🎭 Projections &amp; roles</text>
+        <text x="280" y="144" text-anchor="middle" fill="#e8dcc8" font-size="10">🎲 Game playing</text>
+        <text x="465" y="90" text-anchor="middle" fill="#e8dcc8" font-size="10">✨ Vision &amp; inspiration</text>
+        <text x="465" y="108" text-anchor="middle" fill="#e8dcc8" font-size="10">🤝 Common ground</text>
+        <text x="465" y="126" text-anchor="middle" fill="#e8dcc8" font-size="10">⚡ Chemistry</text>
+        <text x="465" y="144" text-anchor="middle" fill="#e8dcc8" font-size="10">🌊 Universal themes</text>
+        <!-- Arrows connecting -->
+        <line x1="180" y1="160" x2="195" y2="160" stroke="#5b8a72" stroke-width="1.5"/>
+        <line x1="365" y1="160" x2="380" y2="160" stroke="#5b8a72" stroke-width="1.5"/>
+        <!-- Bottom integration -->
+        <rect x="120" y="200" width="320" height="65" rx="8" fill="rgba(91,138,114,0.12)" stroke="#5b8a72" stroke-width="1.5"/>
+        <text x="280" y="222" text-anchor="middle" fill="#5b8a72" font-size="11" font-weight="700">🔍 Pairs Integration</text>
+        <text x="280" y="240" text-anchor="middle" fill="#e8dcc8" font-size="10">What is not solvable on one level</text>
+        <text x="280" y="255" text-anchor="middle" fill="#e8dcc8" font-size="10">that might be solvable on another?</text>
+        <!-- Action -->
+        <rect x="180" y="290" width="200" height="35" rx="6" fill="rgba(91,138,114,0.2)" stroke="#5b8a72" stroke-width="1.5"/>
+        <text x="280" y="312" text-anchor="middle" fill="#5b8a72" font-size="11" font-weight="700">→ One Action Step →</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To help clients recognise and work with the three levels of reality in their lives and work, providing a multi-level lens for any relationship situation.</div></div>
+    <div class="field"><div class="field-label">When to Use</div><div class="field-value">Any form of relationship coaching; when a system is stuck at one level; when coaching an ending relationship; when educating clients about the framework for the first time.</div></div>
+    <div class="field"><div class="field-label">Why It Works</div><div class="field-value">Problems that seem unsolvable at one level may be addressable at another. The exercise reveals which levels are marginalised and where the system needs more fluidity.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li><strong>Inner Work:</strong> Pick a situation or issue in your life involving one or more people.</li>
+        <li>Explore from <strong>Consensus Reality</strong>: People, events, measurable outcomes, statistics, facts. How is the system organised materially?</li>
+        <li>Explore from the <strong>Dreaming Level</strong>: Feelings, atmosphere, hopes, fears, projections, roles being played out, posturing, game-playing.</li>
+        <li>Explore from <strong>Sentient Essence</strong>: Vision, inspiration, common ground, inexpressible chemistry, universal principles. Where is polarisation absent?</li>
+        <li><strong>Pairs Work:</strong> How does each level inform your situation?</li>
+        <li>If you were to coach the different levels, what would be needed in each? What is not solvable on one level that might be solvable on another?</li>
+        <li>Are the people involved able to move between the levels, or do they prefer one while marginalising others?</li>
+        <li>If you were to take one action step based on your new information, what would it be? Will you do or be that?</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Clients gain a meta-perspective on their situation, discover which level the core issue lives on, and identify concrete action steps from the most resourceful level.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• This exercise can be adapted with a Speaker's/Listener's Chair — speaking to and from a role or from a specific level of reality.<br>
+      • Workplace application showed increased positivity and improved communication when participants referenced levels to identify sources of miscommunication.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 3: Original Myth Coaching -->
+<div class="card exercise-card branch-3 searchable" data-branch="3" data-diff="intermediate" data-phase="revealing" data-search="original myth story founding narrative three levels sentient dreaming consensus">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-3">Relationship Myth</span>
+    <h3>🔧 Original Myth Coaching</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Intermediate</span>
+      <span class="meta-tag">Revealing the System</span>
+      <span class="meta-tag">Pairs / Teams</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+        <text x="260" y="20" text-anchor="middle" fill="#7b6b9e" font-size="13" font-weight="700">Original Myth — Three-Level Exploration</text>
+        <!-- Inverted pyramid / funnel -->
+        <polygon points="260,280 80,50 440,50" fill="none" stroke="#7b6b9e" stroke-width="1.5" opacity="0.4"/>
+        <!-- Level bands -->
+        <line x1="130" y1="110" x2="390" y2="110" stroke="#7b6b9e" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="175" y1="175" x2="345" y2="175" stroke="#7b6b9e" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Level labels & content -->
+        <rect x="120" y="60" width="280" height="42" rx="4" fill="rgba(123,107,158,0.08)"/>
+        <text x="260" y="76" text-anchor="middle" fill="#7b6b9e" font-size="11" font-weight="700">Consensus Reality</text>
+        <text x="260" y="94" text-anchor="middle" fill="#e8dcc8" font-size="9">Where did you meet? • Circumstances • Set-up roles</text>
+        <rect x="165" y="120" width="190" height="48" rx="4" fill="rgba(123,107,158,0.12)"/>
+        <text x="260" y="137" text-anchor="middle" fill="#7b6b9e" font-size="11" font-weight="700">Dreaming Level</text>
+        <text x="260" y="152" text-anchor="middle" fill="#e8dcc8" font-size="9">Actual dreams • Fantasies • Hopes</text>
+        <text x="260" y="163" text-anchor="middle" fill="#e8dcc8" font-size="9">Fears • Unusual happenings</text>
+        <rect x="205" y="185" width="110" height="52" rx="4" fill="rgba(123,107,158,0.18)"/>
+        <text x="260" y="202" text-anchor="middle" fill="#7b6b9e" font-size="11" font-weight="700">Sentient Essence</text>
+        <text x="260" y="217" text-anchor="middle" fill="#e8dcc8" font-size="9">Spark • Chemistry</text>
+        <text x="260" y="228" text-anchor="middle" fill="#e8dcc8" font-size="9">Body sensations</text>
+        <!-- Bottom: the crafted myth -->
+        <circle cx="260" cy="268" r="20" fill="rgba(123,107,158,0.25)" stroke="#7b6b9e" stroke-width="2"/>
+        <text x="260" y="265" text-anchor="middle" fill="#f0e6d3" font-size="8" font-weight="700">CRAFTED</text>
+        <text x="260" y="275" text-anchor="middle" fill="#f0e6d3" font-size="8" font-weight="700">MYTH</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To uncover and articulate the founding narrative of a relationship, reconnecting the system with its magic, meaning, and archetypal roots.</div></div>
+    <div class="field"><div class="field-label">When to Use</div><div class="field-value">When a system has lost its spark; when you want to build a positive emotional field; before addressing myth change; at the start of a long-term coaching engagement.</div></div>
+    <div class="field"><div class="field-label">Why It Works</div><div class="field-value">By drawing questions from all three levels, the full experience of the myth becomes present. Reconnecting with the founding story infuses the system with emotional richness, meaning, and inspiration.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Have the client choose a positive relationship.</li>
+        <li>Explore from <strong>Sentient Essence</strong>: "What attracted you in the very first moments? What sparked between you? What did you first notice/feel/experience? What were your body sensations? What metaphors describe your early connection?"</li>
+        <li>Explore from the <strong>Dreaming Level</strong>: "What actual dreams did you have during that time? What atypical events occurred? What fantasies or hopes did you have? What fears? What unusual circumstances surrounded your meeting?"</li>
+        <li>Explore from <strong>Consensus Reality</strong>: "Where and how did you meet? What circumstances brought you together? Who were you set up to be to each other?"</li>
+        <li>Use this information to collaboratively craft the original myth. Tell the story of the client's relationship myth back to them in a way that they can experience its magic.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">A positive emotional field infused with excitement, warmth, and inspiration. Clients reconnect with the deep meaning and spark of their relationship, feeling empowered and ennobled.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• Hold the myth in "soft focus" — it may be elusive, like a scent.<br>
+      • Alternative words for myth: story, narrative, "how things have been," organisational culture.<br>
+      • Connect the original myth to how it shapes current expectations and culture.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 4: Myth Change -->
+<div class="card exercise-card branch-3 searchable" data-branch="3" data-diff="intermediate" data-phase="working" data-search="myth change grief new identity transition edge crisis normalize">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-3">Relationship Myth</span>
+    <h3>🔧 Steps for Myth Change</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Intermediate</span>
+      <span class="meta-tag">Working with Conflict</span>
+      <span class="meta-tag">Pairs / Teams</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+        <text x="280" y="20" text-anchor="middle" fill="#7b6b9e" font-size="13" font-weight="700">Myth Change — The Arc</text>
+        <!-- Timeline arrow -->
+        <line x1="30" y1="120" x2="530" y2="120" stroke="#7b6b9e" stroke-width="1.5" opacity="0.4"/>
+        <polygon points="530,120 520,114 520,126" fill="#7b6b9e" opacity="0.4"/>
+        <!-- Phase 1: Old Myth -->
+        <rect x="30" y="50" width="110" height="55" rx="6" fill="rgba(123,107,158,0.12)" stroke="#7b6b9e" stroke-width="1"/>
+        <text x="85" y="72" text-anchor="middle" fill="#7b6b9e" font-size="10" font-weight="700">Old Myth</text>
+        <text x="85" y="86" text-anchor="middle" fill="#e8dcc8" font-size="8">Stable • Governing</text>
+        <text x="85" y="97" text-anchor="middle" fill="#e8dcc8" font-size="8">Familiar identity</text>
+        <!-- Signal icons -->
+        <text x="165" y="65" fill="#b85c6e" font-size="16">⚡</text>
+        <text x="160" y="100" text-anchor="middle" fill="#b85c6e" font-size="8">Signals</text>
+        <!-- Phase 2: Crisis / Vulnerability -->
+        <rect x="185" y="42" width="130" height="68" rx="6" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="1.5"/>
+        <text x="250" y="62" text-anchor="middle" fill="#b85c6e" font-size="10" font-weight="700">Identity Crisis</text>
+        <text x="250" y="76" text-anchor="middle" fill="#e8dcc8" font-size="8">🐚 Shell shed • Vulnerable</text>
+        <text x="250" y="88" text-anchor="middle" fill="#e8dcc8" font-size="8">Edge behaviours • Grief</text>
+        <text x="250" y="100" text-anchor="middle" fill="#e8dcc8" font-size="8">Confusion • Cycling</text>
+        <!-- Phase 3: Grieving -->
+        <rect x="340" y="50" width="80" height="55" rx="6" fill="rgba(123,107,158,0.1)" stroke="#7b6b9e" stroke-width="1" stroke-dasharray="3"/>
+        <text x="380" y="72" text-anchor="middle" fill="#7b6b9e" font-size="10" font-weight="700">Grieve</text>
+        <text x="380" y="86" text-anchor="middle" fill="#e8dcc8" font-size="8">Honour old</text>
+        <text x="380" y="97" text-anchor="middle" fill="#e8dcc8" font-size="8">Let go</text>
+        <!-- Phase 4: New Myth -->
+        <rect x="440" y="50" width="100" height="55" rx="6" fill="rgba(91,138,114,0.15)" stroke="#5b8a72" stroke-width="1.5"/>
+        <text x="490" y="72" text-anchor="middle" fill="#5b8a72" font-size="10" font-weight="700">New Myth</text>
+        <text x="490" y="86" text-anchor="middle" fill="#e8dcc8" font-size="8">✨ Emerges • Deepens</text>
+        <text x="490" y="97" text-anchor="middle" fill="#e8dcc8" font-size="8">Or: Completion</text>
+        <!-- Signals row -->
+        <rect x="30" y="145" width="500" height="60" rx="6" fill="rgba(184,92,110,0.06)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="280" y="165" text-anchor="middle" fill="#b85c6e" font-size="10" font-weight="700">Signals Pointing to Myth Change</text>
+        <text x="120" y="185" text-anchor="middle" fill="#e8dcc8" font-size="9">📉 Reduced fulfillment</text>
+        <text x="280" y="185" text-anchor="middle" fill="#e8dcc8" font-size="9">🔄 Major life transitions</text>
+        <text x="440" y="185" text-anchor="middle" fill="#e8dcc8" font-size="9">💥 Crunch points</text>
+        <text x="200" y="200" text-anchor="middle" fill="#e8dcc8" font-size="9">🎭 Major role changes</text>
+        <text x="380" y="200" text-anchor="middle" fill="#e8dcc8" font-size="9">🌍 Time-spirit impacts</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To guide a system through the natural but disorienting process of outgrowing one governing myth and birthing another.</div></div>
+    <div class="field"><div class="field-label">When to Use</div><div class="field-value">When signals of myth change appear: reduced fulfillment, major life transitions, crunch points (affairs, betrayals), major role changes, time-spirit impacts.</div></div>
+    <div class="field"><div class="field-label">Why It Works</div><div class="field-value">Myth change is essentially edge work — normalising it as a developmental stage (not a failure) helps the system let go of the old and seek the new form.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>What is happening in the relationship now?</li>
+        <li>How is that different from how things used to be?</li>
+        <li>Educate the client about myth and normalise: myth change is natural and inevitable, attended by "birth pains."</li>
+        <li>What needs to be grieved, honoured, and acknowledged from the old myth?</li>
+        <li>What is possible for the relationship now?</li>
+        <li>Possible homework: High/Low Dream for the new myth, or Design a Partnership Alliance around the new myth.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">The system gains understanding of its current identity crisis, space to grieve the old form, and permission to explore what the new myth might be. If a new myth cannot be found, the coach can frame this as a completion rather than a failure.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• Expect edge behaviours: confusion, cycling, realm behaviours.<br>
+      • The new myth has often already shown up in some form — the clients just don't recognise it yet.<br>
+      • Before a new myth can be fully populated, the old myth may need to be grieved.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 5: MetaSkills Wheel -->
+<div class="card exercise-card branch-4 searchable" data-branch="4" data-diff="intermediate" data-phase="designing" data-search="metaskills wheel walking charging emotional field problem solving values">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-4">MetaSkills™ Wheel</span>
+    <h3>🔧 Walking the MetaSkills™ Wheel</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Intermediate</span>
+      <span class="meta-tag">Designing the Alliance</span>
+      <span class="meta-tag">Teams / Organisations</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.3"/>
+        <circle cx="200" cy="200" r="40" fill="rgba(201,169,110,0.15)" stroke="#c9a96e" stroke-width="1"/>
+        <text x="200" y="198" text-anchor="middle" fill="#c9a96e" font-size="9" font-weight="700">ISSUE</text>
+        <text x="200" y="210" text-anchor="middle" fill="#c9a96e" font-size="8">HERE</text>
+        <!-- Wedge labels -->
+        <text x="200" y="25" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Heart</text>
+        <text x="340" y="80" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Deep Democracy</text>
+        <text x="375" y="205" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Playfulness</text>
+        <text x="330" y="340" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Respect</text>
+        <text x="200" y="385" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Collaboration</text>
+        <text x="65" y="340" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Inquiry</text>
+        <text x="30" y="205" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Commitment</text>
+        <text x="65" y="80" text-anchor="middle" fill="#f0e6d3" font-size="11" font-weight="600">Other ✦</text>
+        <!-- Lines -->
+        <line x1="200" y1="40" x2="200" y2="160" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+        <line x1="200" y1="240" x2="200" y2="360" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+        <line x1="40" y1="200" x2="160" y2="200" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+        <line x1="240" y1="200" x2="360" y2="200" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To create a deliberate Emotional Field and use MetaSkills as a multi-perspective problem-solving lens for any issue.</div></div>
+    <div class="field"><div class="field-label">When to Use</div><div class="field-value">Team offsites, pre-session field-setting, building team contracts, exploring organisational values, addressing poor communication quality.</div></div>
+    <div class="field"><div class="field-label">Why It Works</div><div class="field-value">By attending to the space before working the content, the coach ensures the emotional field supports the work. Having clients define MetaSkills for themselves makes abstract values embodied and alive.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Create an eight-spoke wheel on the floor. Place the seven MetaSkills (Heart, Commitment, Playfulness, Respect, Inquiry/Awareness, Collaboration, Deep Democracy) plus one blank.</li>
+        <li>Choose a context/lens — e.g., "Our team." This is how participants will experience the MetaSkills ("Charging the Wheel").</li>
+        <li>Have participants walk the wheel in silence, stopping in each wedge to feel that MetaSkill through their lens.</li>
+        <li>Have participants choose one MetaSkill to explore further (at least 2 people per wedge). Each group creates a gesture in silence, then discusses meaning and shares with the larger group.</li>
+        <li>Explore: Which MetaSkill is your greatest strength? Which is your greatest challenge? How can your strong one support your weak one?</li>
+        <li>Place an issue in the centre of the wheel. Walk the wheel in coaching pairs, using each MetaSkill as a lens to address the issue.</li>
+        <li>Each participant chooses one MetaSkill to work from. Forward the action from there.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">The system has a shared language for emotional atmosphere, has embodied each MetaSkill, and has addressed an issue from multiple energetic perspectives. Teams report greater awareness of the stances they hold during interactions.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• Critical: clients must define the MetaSkills for themselves — the wheel is alive only when it is theirs.<br>
+      • For organisations, put company values in the wheel instead of (or alongside) the standard seven.<br>
+      • If someone is standing in one wedge but clearly embodying another, invite them to move.<br>
+      • Ask the team to choose 2–3 MetaSkills to practise as a team or add to their team contract.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 6: Dream Behind the Complaint -->
+<div class="card exercise-card branch-2 searchable" data-branch="2" data-diff="foundational" data-phase="working" data-search="dream behind complaint longing values ventilate shift amplify channels">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-2">High & Low Dreams</span>
+    <h3>🔧 Dream Behind the Complaint</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Foundational</span>
+      <span class="meta-tag">Working with Conflict</span>
+      <span class="meta-tag">Pairs / Teams</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+        <text x="260" y="20" text-anchor="middle" fill="#c27849" font-size="13" font-weight="700">Complaint → Dream Transformation</text>
+        <!-- Left: Complaint -->
+        <rect x="20" y="45" width="150" height="90" rx="8" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="1.5"/>
+        <text x="95" y="68" text-anchor="middle" fill="#b85c6e" font-size="11" font-weight="700">😤 Complaint</text>
+        <text x="95" y="86" text-anchor="middle" fill="#e8dcc8" font-size="9">"You never listen!"</text>
+        <text x="95" y="100" text-anchor="middle" fill="#e8dcc8" font-size="9">Blame • Criticism</text>
+        <text x="95" y="114" text-anchor="middle" fill="#e8dcc8" font-size="9">Negative EF • Stuck</text>
+        <!-- Arrow with transformation -->
+        <rect x="190" y="55" width="140" height="70" rx="20" fill="rgba(201,169,110,0.1)" stroke="#c9a96e" stroke-width="1"/>
+        <text x="260" y="78" text-anchor="middle" fill="#c9a96e" font-size="10" font-weight="700">🔄 The Shift</text>
+        <text x="260" y="94" text-anchor="middle" fill="#e8dcc8" font-size="9">Ventilate briefly →</text>
+        <text x="260" y="108" text-anchor="middle" fill="#e8dcc8" font-size="9">Find the longing →</text>
+        <text x="260" y="120" text-anchor="middle" fill="#e8dcc8" font-size="9">Amplify in channels</text>
+        <!-- Right: Dream -->
+        <rect x="350" y="45" width="150" height="90" rx="8" fill="rgba(91,138,114,0.15)" stroke="#5b8a72" stroke-width="1.5"/>
+        <text x="425" y="68" text-anchor="middle" fill="#5b8a72" font-size="11" font-weight="700">✨ Dream Behind</text>
+        <text x="425" y="86" text-anchor="middle" fill="#e8dcc8" font-size="9">"I long for deep</text>
+        <text x="425" y="100" text-anchor="middle" fill="#e8dcc8" font-size="9">connection &amp; being heard"</text>
+        <text x="425" y="114" text-anchor="middle" fill="#e8dcc8" font-size="9">Positive EF • Possibility</text>
+        <!-- Bottom question -->
+        <rect x="140" y="155" width="240" height="32" rx="6" fill="rgba(201,169,110,0.08)" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3"/>
+        <text x="260" y="176" text-anchor="middle" fill="#c9a96e" font-size="10" font-style="italic">"What's possible from here?"</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To shift a system from cycles of blame and criticism to aspiration and possibility by uncovering the disappointed dream behind every complaint.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Identify and ventilate the complaint briefly. Let it be spoken.</li>
+        <li>Ask: "What is the disappointed dream, meaning, value, or longing behind this complaint?"</li>
+        <li>If needed, gently kiss the client over the edge to let go of the complaint and shift to the dream.</li>
+        <li>Using different channels (visual, movement, sound), amplify the dream of how it could be if the longing were fulfilled. Have them be there, experiencing it fully.</li>
+        <li>What are they discovering here? "What's possible from here?"</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">The energy shifts from negative (blame/criticism) to generative (aspiration/possibility). Partners discover a constructive communication style while still honouring their strong viewpoints.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• This tool transforms "you never…" into "I long for…" — a complete shift in emotional field.<br>
+      • Workplace application: a couple who constantly fought discovered that speaking the dream behind allowed a new constructive style while honouring strong individual views.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 7: Discovering Essence -->
+<div class="card exercise-card branch-6 searchable" data-branch="6" data-diff="advanced" data-phase="visioning" data-search="discovering essence dreaming level movement dance archetypal improvisation">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>🔧 Discovering Essence Exercise</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Advanced</span>
+      <span class="meta-tag">Visioning & Dreaming</span>
+      <span class="meta-tag">Pairs</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg">
+        <text x="240" y="20" text-anchor="middle" fill="#b85c6e" font-size="13" font-weight="700">Discovering Essence — The Dance Unfolds</text>
+        <!-- Two figures -->
+        <circle cx="100" cy="90" r="28" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="1.5"/>
+        <text x="100" y="88" text-anchor="middle" fill="#b85c6e" font-size="10" font-weight="700">A</text>
+        <text x="100" y="100" text-anchor="middle" fill="#e8dcc8" font-size="8">Impulse</text>
+        <circle cx="380" cy="90" r="28" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="1.5"/>
+        <text x="380" y="88" text-anchor="middle" fill="#b85c6e" font-size="10" font-weight="700">B</text>
+        <text x="380" y="100" text-anchor="middle" fill="#e8dcc8" font-size="8">Response</text>
+        <!-- Connecting wave -->
+        <path d="M 135,85 Q 200,40 240,85 Q 280,130 345,85" fill="none" stroke="#b85c6e" stroke-width="2" opacity="0.6"/>
+        <text x="240" y="60" text-anchor="middle" fill="#b85c6e" font-size="9" font-style="italic">co-creative dance</text>
+        <!-- Steps below -->
+        <rect x="30" y="140" width="90" height="36" rx="4" fill="rgba(184,92,110,0.08)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="75" y="155" text-anchor="middle" fill="#e8dcc8" font-size="9" font-weight="600">1. Gossip</text>
+        <text x="75" y="168" text-anchor="middle" fill="#e8dcc8" font-size="8">briefly</text>
+        <rect x="135" y="140" width="90" height="36" rx="4" fill="rgba(184,92,110,0.1)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="180" y="155" text-anchor="middle" fill="#e8dcc8" font-size="9" font-weight="600">2. Tiny impulse</text>
+        <text x="180" y="168" text-anchor="middle" fill="#e8dcc8" font-size="8">amplify</text>
+        <rect x="240" y="140" width="90" height="36" rx="4" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="285" y="155" text-anchor="middle" fill="#e8dcc8" font-size="9" font-weight="600">3. One dance</text>
+        <text x="285" y="168" text-anchor="middle" fill="#e8dcc8" font-size="8">+ sounds</text>
+        <rect x="345" y="140" width="105" height="36" rx="4" fill="rgba(184,92,110,0.15)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="398" y="155" text-anchor="middle" fill="#e8dcc8" font-size="9" font-weight="600">4. Story / Apply</text>
+        <text x="398" y="168" text-anchor="middle" fill="#e8dcc8" font-size="8">to life now</text>
+        <!-- Archetypal themes -->
+        <rect x="80" y="195" width="320" height="28" rx="14" fill="rgba(184,92,110,0.06)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="240" y="214" text-anchor="middle" fill="#b85c6e" font-size="9">🎭 Archetypal themes: playful kids • pursuer/distancer • territorial • sacred</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To liberate a partnership from Consensus Reality, provide access to the Dreaming Level, and encourage crossing edges through interactional improvisation.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Empty your mind. Open to being a conduit for Dreaming. Do not force — wait for spontaneous response. Remember: it is NOT PERSONAL.</li>
+        <li>Stand opposite each other and gossip briefly about your relationship (or first impressions if new).</li>
+        <li>While gossiping, keep second attention out for a TINY impulse or tendency arising in you. Amplify and embody it.</li>
+        <li>Partner spontaneously finds their impulse in response and embodies that.</li>
+        <li>Both movements are part of one dance. Let the movements evolve into that one dance, complete with sounds or songs. Look for archetypal themes.</li>
+        <li>(Optional) Still dancing, co-create a story: "Once upon a time the Dreaming grabbed [A] and [B] and said 'make a dance for me.'" Include the reason, what was learned, and why the world needed this wisdom dance.</li>
+        <li>How can the dance be applied to your life right now?</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Participants experience the creative energy of Sentient Essence and Dreaming Levels directly, without the filter of Consensus Reality. They discover archetypal themes in their relationship and gain a wider range of expression.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• This can happen VERY rapidly — in minutes. Too much talking inhibits participants; get them to the movement quickly.<br>
+      • Applications: starting a project together, getting unstuck, accessing a new myth, getting to know one another.<br>
+      • Remind constantly: it's NOT personal — it is part of the big Dreaming.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 8: Partner as Truth Teller / Mirror (2% Truth) -->
+<div class="card exercise-card branch-5 searchable" data-branch="5" data-diff="advanced" data-phase="revealing" data-search="partner truth teller mirror 2% projection dreaming spiritual warriorship ally superhero">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-5">Dreaming Each Other Up</span>
+    <h3>🔧 Partner as Truth Teller / Mirror (2% Truth)</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Advanced</span>
+      <span class="meta-tag">Revealing the System</span>
+      <span class="meta-tag">Pairs</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+        <text x="270" y="20" text-anchor="middle" fill="#5a8fb4" font-size="13" font-weight="700">Partner as Truth Teller / Mirror — Projection Flow</text>
+        <!-- Partner A -->
+        <circle cx="80" cy="100" r="35" fill="rgba(90,143,180,0.12)" stroke="#5a8fb4" stroke-width="1.5"/>
+        <text x="80" y="96" text-anchor="middle" fill="#5a8fb4" font-size="12" font-weight="700">A</text>
+        <text x="80" y="110" text-anchor="middle" fill="#e8dcc8" font-size="8">Projects</text>
+        <!-- Partner B -->
+        <circle cx="460" cy="100" r="35" fill="rgba(90,143,180,0.12)" stroke="#5a8fb4" stroke-width="1.5"/>
+        <text x="460" y="96" text-anchor="middle" fill="#5a8fb4" font-size="12" font-weight="700">B</text>
+        <text x="460" y="110" text-anchor="middle" fill="#e8dcc8" font-size="8">🛡️ Bubble</text>
+        <!-- Projection arrow -->
+        <line x1="120" y1="90" x2="260" y2="90" stroke="#b85c6e" stroke-width="1.5" stroke-dasharray="5"/>
+        <text x="190" y="82" text-anchor="middle" fill="#b85c6e" font-size="9">"difficult quality"</text>
+        <!-- Mirror / Take back -->
+        <path d="M 260,90 Q 270,60 260,40 Q 240,30 120,75" fill="none" stroke="#5a8fb4" stroke-width="1.5"/>
+        <text x="200" y="45" text-anchor="middle" fill="#5a8fb4" font-size="9" font-weight="600">Take it back →</text>
+        <text x="200" y="57" text-anchor="middle" fill="#5a8fb4" font-size="8" font-style="italic">"How does it show up in ME?"</text>
+        <!-- B's 2% arrow -->
+        <line x1="300" y1="105" x2="420" y2="105" stroke="#5b8a72" stroke-width="1.5" stroke-dasharray="5"/>
+        <text x="360" y="118" text-anchor="middle" fill="#5b8a72" font-size="9">2% Truth →</text>
+        <!-- Bottom: Integration -->
+        <rect x="130" y="155" width="280" height="85" rx="8" fill="rgba(90,143,180,0.08)" stroke="#5a8fb4" stroke-width="1.5"/>
+        <text x="270" y="175" text-anchor="middle" fill="#5a8fb4" font-size="11" font-weight="700">🦸 Ally Integration</text>
+        <text x="270" y="193" text-anchor="middle" fill="#e8dcc8" font-size="9">Characteristic becomes a shared superpower</text>
+        <text x="270" y="208" text-anchor="middle" fill="#e8dcc8" font-size="9">"If this were the basis of being a superhero pair,</text>
+        <text x="270" y="223" text-anchor="middle" fill="#e8dcc8" font-size="9">how would you be together in the world?"</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To work with projections — sending them out and taking them back — as an exercise in spiritual warriorship and self-awareness through relationship.</div></div>
+    <div class="field"><div class="field-label">When to Use</div><div class="field-value">When partners are caught in blame cycles; for building self-awareness. NOT for hot or entrenched issues — use with positive or moderate dynamics only.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>A & B appreciate one thing about each other.</li>
+        <li>Coach works with A: "If you were working together on a long-term project, what is a quality in B that might be difficult for you?"</li>
+        <li>Tell B to create a protection bubble ("It's not the truth, it's A's dreaming") and move B out of sight lines.</li>
+        <li>Coach to A: "How does that characteristic also show up in you? How is it being useful for you?"</li>
+        <li>Bring B back. Coach asks B: "What is the 2% truth in what A said about you? How is that quality useful for you?"</li>
+        <li>Now make the characteristic into an ally together! How could it be fabulous for the relationship? Take it over the top — if that characteristic gave them superpowers, how would they be together in the world?</li>
+        <li>"What is new for you about your relationship?"</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Both partners reclaim projected qualities, increase their emotional range, and transform a "difficult" characteristic into a shared asset. The characteristic becomes an ally to the relationship rather than a source of friction.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• The protection bubble for B is essential — without it, B takes on the projection and the exercise backfires.<br>
+      • This exercise must be grounded in the MetaSkill of "Nobody Gets to Be Wrong — all states of mind contain wisdom."<br>
+      • The superhero ending creates playfulness and integration.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 9: Quantum Flirt -->
+<div class="card exercise-card branch-6 searchable" data-branch="6" data-diff="advanced" data-phase="visioning" data-search="quantum flirt flash signal synchronicity dream door evanescent perception">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>🔧 Quantum Flirt Exercise</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Advanced</span>
+      <span class="meta-tag">Visioning & Dreaming</span>
+      <span class="meta-tag">Individual / Pairs</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+        <text x="250" y="20" text-anchor="middle" fill="#b85c6e" font-size="13" font-weight="700">Quantum Flirt — Catching the Signal</text>
+        <!-- Three levels backdrop -->
+        <rect x="20" y="35" width="460" height="55" rx="6" fill="rgba(91,138,114,0.06)" stroke="#5b8a72" stroke-width="0.5"/>
+        <text x="40" y="55" fill="#5b8a72" font-size="9" font-weight="700">Consensus Reality</text>
+        <text x="40" y="70" fill="#e8dcc8" font-size="8">Topic • Issue • Hot spot</text>
+        <text x="40" y="82" fill="#e8dcc8" font-size="8">Content &amp; information</text>
+        <rect x="20" y="95" width="460" height="50" rx="6" fill="rgba(184,92,110,0.08)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="40" y="115" fill="#b85c6e" font-size="9" font-weight="700">Dreaming Level</text>
+        <text x="40" y="130" fill="#e8dcc8" font-size="8">Emotional field • Projections • Feelings</text>
+        <rect x="20" y="150" width="460" height="40" rx="6" fill="rgba(201,169,110,0.08)" stroke="#c9a96e" stroke-width="0.5"/>
+        <text x="40" y="170" fill="#c9a96e" font-size="9" font-weight="700">Sentient Essence</text>
+        <text x="40" y="182" fill="#e8dcc8" font-size="8">Pure potential • Pre-form</text>
+        <!-- Flirt sparks -->
+        <circle cx="300" cy="130" r="6" fill="#b85c6e" opacity="0.8"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="1.5s" repeatCount="indefinite"/></circle>
+        <circle cx="350" cy="155" r="5" fill="#c9a96e" opacity="0.6"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="410" cy="120" r="4" fill="#b85c6e" opacity="0.5"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.2s" repeatCount="indefinite"/></circle>
+        <text x="360" y="110" fill="#b85c6e" font-size="10" font-weight="700">✨ Flirts!</text>
+        <text x="360" y="145" fill="#e8dcc8" font-size="8" font-style="italic">fleeting signals</text>
+        <!-- Arrow to insight -->
+        <rect x="290" y="35" width="180" height="55" rx="6" fill="none" stroke="#5b8a72" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="380" y="55" text-anchor="middle" fill="#5b8a72" font-size="9" font-weight="700">🔓 Dream Door Opens</text>
+        <text x="380" y="70" text-anchor="middle" fill="#e8dcc8" font-size="8">Unfold → Essence energy →</text>
+        <text x="380" y="82" text-anchor="middle" fill="#e8dcc8" font-size="8">New wisdom → Action</text>
+        <!-- Bottom note -->
+        <text x="250" y="210" text-anchor="middle" fill="#b85c6e" font-size="9" font-style="italic">🌟 "The universe winking at you" — catch flirts between Essence &amp; Dreaming</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To train awareness to catch the most fleeting perceptual signals and use them as dream doors for insight and creative breakthrough.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Client identifies a relationship and topic (hot spot, concern, or disturbance).</li>
+        <li>Coach sets the MetaSkill of Inquiry/Awareness. Explain quantum flirts — that you will be "playing with them."</li>
+        <li>Begin exploring the topic. Both coach and client practice catching flirts — fleeting perceptions trying to catch attention.</li>
+        <li>Once flirts are named, have the client choose one they are curious about. Unfold the flirt to discover its essence energy.</li>
+        <li>"If this were a personal message just for you about the relationship, what is it?"</li>
+        <li>"What is the new wisdom for you?"</li>
+        <li>"How might it be useful in that relationship?"</li>
+        <li>Forward the action from the new awareness.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Clients access the Dreaming Level through synchronistic signals, gaining creative insights that pure Consensus Reality thinking would miss. They develop a deeper sense of interconnectedness with their relationship and the larger world.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• Flirts are easily marginalised — they seem "far removed" from Consensus Reality. Normalise their value.<br>
+      • The coach must shift from content-focus to process-awareness: catching fast-dissolving perceptions is very different from coaching decisions.<br>
+      • Request spontaneity — encourage the client to say things they'd normally be too shy to say.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 10: Bringing Down the Vision -->
+<div class="card exercise-card branch-6 searchable" data-branch="6" data-diff="intermediate" data-phase="visioning" data-search="bringing down vision visualization third entity creature organizational strategic SMARRT">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>🔧 Bringing Down the Vision</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Intermediate</span>
+      <span class="meta-tag">Visioning & Dreaming</span>
+      <span class="meta-tag">Teams / Organisations</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">
+        <text x="260" y="20" text-anchor="middle" fill="#b85c6e" font-size="13" font-weight="700">Bringing Down the Vision — Through the Three Levels</text>
+        <!-- Top: Sentient Essence -->
+        <rect x="160" y="40" width="200" height="50" rx="25" fill="rgba(201,169,110,0.12)" stroke="#c9a96e" stroke-width="1.5"/>
+        <text x="260" y="60" text-anchor="middle" fill="#c9a96e" font-size="10" font-weight="700">✨ Sentient Essence</text>
+        <text x="260" y="78" text-anchor="middle" fill="#e8dcc8" font-size="9">Visualization: System as creature</text>
+        <!-- Arrow down -->
+        <line x1="260" y1="92" x2="260" y2="110" stroke="#c9a96e" stroke-width="1.5"/>
+        <polygon points="260,115 255,107 265,107" fill="#c9a96e"/>
+        <!-- Middle: Dreaming -->
+        <rect x="120" y="118" width="280" height="50" rx="8" fill="rgba(184,92,110,0.1)" stroke="#b85c6e" stroke-width="1.5"/>
+        <text x="260" y="138" text-anchor="middle" fill="#b85c6e" font-size="10" font-weight="700">💭 Dreaming Level</text>
+        <text x="260" y="156" text-anchor="middle" fill="#e8dcc8" font-size="9">Harvest issues → MetaSkills Wheel brainstorm</text>
+        <!-- Arrow down -->
+        <line x1="260" y1="170" x2="260" y2="188" stroke="#b85c6e" stroke-width="1.5"/>
+        <polygon points="260,193 255,185 265,185" fill="#b85c6e"/>
+        <!-- Bottom: Consensus Reality -->
+        <rect x="80" y="196" width="360" height="50" rx="8" fill="rgba(91,138,114,0.12)" stroke="#5b8a72" stroke-width="1.5"/>
+        <text x="260" y="216" text-anchor="middle" fill="#5b8a72" font-size="10" font-weight="700">📋 Consensus Reality</text>
+        <text x="260" y="234" text-anchor="middle" fill="#e8dcc8" font-size="9">SMARRT Goals → Action steps → Report back</text>
+        <!-- Side labels -->
+        <text x="45" y="70" fill="#c9a96e" font-size="9" font-style="italic">Soft focus</text>
+        <text x="45" y="82" fill="#c9a96e" font-size="8">Intuitive</text>
+        <text x="45" y="145" fill="#b85c6e" font-size="9" font-style="italic">Values</text>
+        <text x="45" y="157" fill="#b85c6e" font-size="8">Emotional</text>
+        <text x="45" y="220" fill="#5b8a72" font-size="9" font-style="italic">Concrete</text>
+        <text x="45" y="232" fill="#5b8a72" font-size="8">Measurable</text>
+        <!-- Bottom note -->
+        <text x="260" y="270" text-anchor="middle" fill="#e8dcc8" font-size="9" font-style="italic">Each level supports the others — vision grounds into practical action</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To take a large-group visioning process from Sentient Essence through Dreaming to Consensus Reality action steps, producing creative solutions grounded in practical reality.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li><strong>Visualization:</strong> Guide participants to imagine their system as a living creature. "If it were a real or imaginary creature, what would it look like? How would it move? What would it feel? How is it healthy and thriving? What are its needs and challenges?"</li>
+        <li>In the large group, harvest their experience and sort out the most important issues/challenges.</li>
+        <li>Break into smaller work groups (3–4 people), each selecting an issue.</li>
+        <li>(Optional) Walk the issue through a MetaSkills Wheel, using company values as the MetaSkills. Scribe ideas and solutions in each group.</li>
+        <li>Generate action steps using SMARRT Goals (Specific, Measurable, Attainable, Relevant, Resourced, Timed).</li>
+        <li>Report back to the large group.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Creative, "out-of-the-box" solutions that are grounded in measurable action. The system feels vital and alive because all three levels of reality are represented — not just dry strategic planning.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• Can be used for current status evaluation, future dreaming (the organism 5 years hence), or specific problems (poor retention).<br>
+      • Use "corporate-friendly" language for the visualization — frame it as a "right-brain intuitive exercise."<br>
+      • The premise: the closer we get to creative essence, the more creative our dreaming, the more elevated our action.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 11: Partner as Aspect of the Divine Dreammaker -->
+<div class="card exercise-card branch-6 searchable" data-branch="6" data-diff="advanced" data-phase="visioning" data-search="divine dreammaker aspect sacred archetype naming gazing essence partner">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-6">Vision, Flirts & Divine</span>
+    <h3>🔧 Partner as Aspect of the Divine Dreammaker</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Advanced</span>
+      <span class="meta-tag">Visioning & Dreaming</span>
+      <span class="meta-tag">Pairs / Groups</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+        <text x="250" y="20" text-anchor="middle" fill="#b85c6e" font-size="13" font-weight="700">Partner as Aspect of the Divine — The Prism</text>
+        <!-- White light beam -->
+        <line x1="30" y1="120" x2="160" y2="120" stroke="#f0e6d3" stroke-width="3" opacity="0.6"/>
+        <text x="90" y="108" text-anchor="middle" fill="#f0e6d3" font-size="9">Divine Light</text>
+        <!-- Prism -->
+        <polygon points="165,70 165,170 225,120" fill="rgba(201,169,110,0.15)" stroke="#c9a96e" stroke-width="1.5"/>
+        <text x="185" y="124" text-anchor="middle" fill="#c9a96e" font-size="8" font-weight="700">YOU</text>
+        <!-- Refracted colors -->
+        <line x1="225" y1="105" x2="340" y2="55" stroke="#b85c6e" stroke-width="2" opacity="0.7"/>
+        <line x1="225" y1="112" x2="340" y2="85" stroke="#c27849" stroke-width="2" opacity="0.7"/>
+        <line x1="225" y1="120" x2="340" y2="120" stroke="#c9a96e" stroke-width="2" opacity="0.7"/>
+        <line x1="225" y1="128" x2="340" y2="155" stroke="#5b8a72" stroke-width="2" opacity="0.7"/>
+        <line x1="225" y1="135" x2="340" y2="185" stroke="#5a8fb4" stroke-width="2" opacity="0.7"/>
+        <!-- Qualities -->
+        <text x="350" y="58" fill="#b85c6e" font-size="10">🔥 The Fire Keeper</text>
+        <text x="350" y="88" fill="#c27849" font-size="10">🏔️ The Quiet Mountain</text>
+        <text x="350" y="123" fill="#c9a96e" font-size="10">🌊 The Deep Well</text>
+        <text x="350" y="158" fill="#5b8a72" font-size="10">🌱 The Gentle Gardener</text>
+        <text x="350" y="188" fill="#5a8fb4" font-size="10">💎 The Truth Speaker</text>
+        <!-- Steps at bottom -->
+        <rect x="60" y="200" width="380" height="32" rx="6" fill="rgba(184,92,110,0.08)" stroke="#b85c6e" stroke-width="0.5"/>
+        <text x="250" y="220" text-anchor="middle" fill="#e8dcc8" font-size="9">Gaze → Feel essence → Name the archetype → Share → Claim your name aloud</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To recognise each person as a unique refraction of the Divine — seeing and naming the essence archetype in a partner and claiming one's own profound quality.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Sit opposite a partner, close enough to touch, and look into each other's eyes. If discomfort arises, breathe and return when you can.</li>
+        <li>With a soft focus, take in the other person. Know you are looking at an aspect of the divine — a perfect manifestation of an aspect of the Dreammaker.</li>
+        <li>Using intuition, feel their essence energy. What is the spirit aspect of their nature? Their energetic archetype?</li>
+        <li>Explore: What is its emotional field? How does it feel to be around this person? What does it call out in you?</li>
+        <li>Let come to you the name or metaphor for the profound quality of their energy. This is one of their gifts in relationship.</li>
+        <li>Share your experience and the name/metaphor with your partner.</li>
+        <li>Appreciate and take in the name you receive.</li>
+        <li>In the large group, stand and claim your name one at a time.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">Deep empowerment and connection. Participants experience being seen at their most profound level and claim a name that represents their essence gift in relationship. The room is flooded with a powerful positive emotional field.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• This is typically the final exercise of the Path course — it culminates the journey.<br>
+      • The naming moment is deeply sacred — hold space with reverence.<br>
+      • Recognising our own light is the ultimate edge — as Nelson Mandela said, it is our light we fear, not our darkness.</p>
+    </div>
+    
+  </div>
+</div>
+
+<!-- EXERCISE 12: Four Abodes -->
+<div class="card exercise-card branch-4 searchable" data-branch="4" data-diff="intermediate" data-phase="designing" data-search="four abodes visualization guided kindness compassion joy equanimity group circle">
+  <div class="card-header" onclick="toggleCard(this)">
+    <span class="badge badge-4">MetaSkills™ Wheel</span>
+    <h3>🔧 The Four Abodes</h3>
+    <span class="toggle">▾</span>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-tag">Intermediate</span>
+      <span class="meta-tag">Designing the Alliance</span>
+      <span class="meta-tag">Groups</span>
+    
+    </div>
+    <div class="exercise-svg">
+      <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+        <text x="250" y="20" text-anchor="middle" fill="#c9a96e" font-size="13" font-weight="700">The Four Abodes — Circle of Connection</text>
+        <!-- Central circle representing the group -->
+        <circle cx="250" cy="155" r="60" fill="rgba(201,169,110,0.06)" stroke="#c9a96e" stroke-width="1" stroke-dasharray="4"/>
+        <text x="250" y="150" text-anchor="middle" fill="#c9a96e" font-size="10" font-weight="700">The Circle</text>
+        <text x="250" y="165" text-anchor="middle" fill="#e8dcc8" font-size="8" font-style="italic">Eyes open &amp; gazing</text>
+        <!-- Four abodes at compass points -->
+        <!-- Top: Kindness -->
+        <rect x="195" y="38" width="110" height="45" rx="22" fill="rgba(91,138,114,0.15)" stroke="#5b8a72" stroke-width="1.5"/>
+        <text x="250" y="58" text-anchor="middle" fill="#5b8a72" font-size="10" font-weight="700">🌿 Kindness</text>
+        <text x="250" y="74" text-anchor="middle" fill="#e8dcc8" font-size="8">See gifts &amp; potential</text>
+        <!-- Right: Compassion -->
+        <rect x="350" y="128" width="130" height="45" rx="22" fill="rgba(184,92,110,0.12)" stroke="#b85c6e" stroke-width="1.5"/>
+        <text x="415" y="148" text-anchor="middle" fill="#b85c6e" font-size="10" font-weight="700">💜 Compassion</text>
+        <text x="415" y="164" text-anchor="middle" fill="#e8dcc8" font-size="8">See the pain &amp; sorrows</text>
+        <!-- Bottom: Joy -->
+        <rect x="195" y="228" width="110" height="45" rx="22" fill="rgba(194,120,73,0.15)" stroke="#c27849" stroke-width="1.5"/>
+        <text x="250" y="248" text-anchor="middle" fill="#c27849" font-size="10" font-weight="700">✨ Joy</text>
+        <text x="250" y="264" text-anchor="middle" fill="#e8dcc8" font-size="8">Shared purpose &amp; trust</text>
+        <!-- Left: Equanimity -->
+        <rect x="20" y="128" width="130" height="45" rx="22" fill="rgba(90,143,180,0.12)" stroke="#5a8fb4" stroke-width="1.5"/>
+        <text x="85" y="148" text-anchor="middle" fill="#5a8fb4" font-size="10" font-weight="700">🌊 Equanimity</text>
+        <text x="85" y="164" text-anchor="middle" fill="#e8dcc8" font-size="8">Web of life holds all</text>
+        <!-- Connecting arcs -->
+        <path d="M 250,83 Q 310,95 350,140" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/>
+        <path d="M 350,173 Q 310,220 250,228" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/>
+        <path d="M 250,228 Q 190,220 150,173" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/>
+        <path d="M 150,140 Q 190,95 250,83" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/>
+        <!-- Breath indicators -->
+        <text x="310" y="105" fill="#c9a96e" font-size="8" opacity="0.5">breathe ↻</text>
+        <text x="320" y="210" fill="#c9a96e" font-size="8" opacity="0.5">breathe ↻</text>
+        <text x="150" y="210" fill="#c9a96e" font-size="8" opacity="0.5">breathe ↻</text>
+        <text x="160" y="105" fill="#c9a96e" font-size="8" opacity="0.5">breathe ↻</text>
+      </svg>
+    </div>
+    <div class="field"><div class="field-label">Purpose</div><div class="field-value">To soften and empower the emotional field through a guided visualization invoking kindness, compassion, sympathetic joy, and equanimity. Particularly powerful for groups engaged in challenging world work or social activism.</div></div>
+    <div class="field"><div class="field-label">Step-by-Step Instructions</div>
+      <ol class="steps">
+        <li>Sit in a circle, facing each other, in silence. Take deep breaths, centre yourself. Look into colleagues' eyes — note any embarrassment gently and return.</li>
+        <li><strong>Kindness:</strong> See the powers, gifts, and potential within each person. Become aware of your desire that each be free from fear, hatred, greed, sorrow, and suffering.</li>
+        <li>Close eyes, return to yourself, breathe. Open eyes and reconnect.</li>
+        <li><strong>Compassion:</strong> See the pain, sorrows, failures, losses, and disappointments accumulated in each person's life. Open to it.</li>
+        <li>Close eyes, breathe. Open eyes and reconnect.</li>
+        <li><strong>Joy:</strong> Open to the thought of shared purpose. Consider ways to strengthen your work together, take risks, collaborate. Feel the boldness, excitement, trust, and joy.</li>
+        <li>Close eyes, breathe. Open eyes and reconnect.</li>
+        <li><strong>Equanimity:</strong> Let your awareness drop deep within. Open to the deep web of relationship underlying all experience. Know you cannot fall from this web — it brought you into being. Rest in the great peace. Out of this peace, we can venture everything.</li>
+      </ol>
+    </div>
+    <div class="field"><div class="field-label">Expected Outcome</div><div class="field-value">A softened, empowered emotional field with deep sense of metaview, connectedness, and mutual respect. The group feels profoundly seen and held.</div></div>
+    <div class="tip-box">
+      <div class="tip-label">Facilitator Tips</div>
+      <p>• Adapted from Joanna Macy's "Despair and Personal Power in the Nuclear Age."<br>
+      • Customise the language: "organisation," "team," or "learning group" as appropriate.<br>
+      • Pace is everything — allow generous silence between each abode.</p>
+    </div>
+    
+  </div>
+</div>
+
+</div><!-- /exerciseGrid -->
+</section>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+function showPillar(id, btn) {
+  document.querySelectorAll('.pillar-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.pillars button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function filterExercises() {
+  const branch = document.getElementById('filterBranch').value;
+  const diff = document.getElementById('filterDiff').value;
+  const phase = document.getElementById('filterPhase').value;
+  document.querySelectorAll('#exerciseGrid .exercise-card').forEach(card => {
+    const bMatch = branch === 'all' || card.dataset.branch === branch;
+    const dMatch = diff === 'all' || card.dataset.diff === diff;
+    const pMatch = phase === 'all' || card.dataset.phase === phase;
+    card.style.display = (bMatch && dMatch && pMatch) ? '' : 'none';
+  });
+}
+
+function globalFilter(query) {
+  const q = query.toLowerCase().trim();
+  document.querySelectorAll('.searchable').forEach(card => {
+    if (!q) { card.style.display = ''; return; }
+    const text = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
